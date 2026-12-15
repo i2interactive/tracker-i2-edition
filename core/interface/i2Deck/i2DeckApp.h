@@ -132,7 +132,7 @@ enum : uint8_t
     kFitSplit,   // 12, a long word split across lines with a hyphen
     kFitClipped, // 12, still too long: cut at 3 lines
 };
-constexpr int16_t kPadTextW = 55; // a pad is 59 px wide; 2 px each side
+constexpr int16_t kPadTextW = 57; // a pad is 59 px wide; 1 px each side (CE 1.1: Roboto Mono, 7 px a letter)
 
 // Lays `label` out in `width` pixels: the biggest of the options above that
 // fits. Uses the font's real widths, so it is exact on the Tracker.
