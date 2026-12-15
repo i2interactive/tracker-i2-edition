@@ -6,6 +6,8 @@ It adds **i2 DECK**: a new full-screen interface that turns the Tracker into a c
 
 ![i2 DECK home screen](img/01_home.png)
 
+> **Next: v0.6, built on Tracker CE 1.1.0** (Polyend's Dec 15, 2026 release: faster UI and boot, stereo samples, USB storage and stereo USB audio on the original Tracker). It needs CE 1.1's `/System` folder on the SD card: see [INSTALL, Part 2b](INSTALL.md#part-2b-add-the-system-folder-ce-11-i2-deck-v06-and-later).
+>
 > **Status: v0.4.1 released (Nov 18, 2026).** v0.4.1 adds **i2 GRADE WHEELS** (Lift / Gamma / Gain / Offset, Contrast and Sat in Resolve from the jog wheel, through a small helper app; see [GRADE](#grade-davinci-resolve-or-premiere-color-mode)) and fixes GRADE's printer lights on Windows. v0.4.0 runs on Ian's Tracker, and its USB keys reach Windows over a data-rated USB-C cable. v0.3 added the Premiere Color Mode side of GRADE, STATIC's glitch section and the lock. v0.4 adds three decks on the MASTER, FILE and CONFIG buttons: **MIXER** (a Mackie Control surface for the Premiere and Resolve mixers), **FILE** and **SETUP**. It builds for all three Trackers, and every screen below is rendered from the real firmware code on a PC. i2 DECK only appears on the original Tracker (2020). See the [test checklist](#hardware-test-checklist).
 >
 > **Use a data-rated USB-C cable.** A charge-only cable powers the Tracker, but the deck shows **NO USB** and the computer sees nothing.
@@ -16,11 +18,12 @@ It adds **i2 DECK**: a new full-screen interface that turns the Tracker into a c
 
 The short version:
 1. Back up your SD card.
-2. Put the official Tracker 1.9.2 and CE 1.0 `.ptf` files from [polyend.com/downloads](https://polyend.com/downloads/) in `Firmware/` as a safety net.
-3. Download `PolyendTracker_i2_<version>.ptf` from the [Releases page](https://github.com/i2interactive/tracker-i2-edition/releases). (Test builds of every change are on the [Actions tab](https://github.com/i2interactive/tracker-i2-edition/actions/workflows/build.yml); you need to be signed in to GitHub for those.)
-4. Copy `PolyendTracker_i2_<version>.ptf` to `Firmware/` without renaming it.
-5. On the Tracker, run **Config > Firmware > Firmware update**. From v0.3 on, Config is locked, and from v0.4 the Config button in i2 DECK opens the SETUP deck. So: on the i2 DECK home screen, **unlock** (hold Shift + Rec for 2 seconds, see [the lock](#the-lock)), press **PATTERN** to get to the normal Tracker, **then Config**.
-6. The Tracker restarts into i2 DECK.
+2. Copy CE 1.1's **`System` folder** to the top of the card (v0.6 and later; [details](INSTALL.md#part-2b-add-the-system-folder-ce-11-i2-deck-v06-and-later)).
+3. Put the official Tracker 1.9.2 and CE 1.1.0 `.ptf` files from [polyend.com/downloads](https://polyend.com/downloads/) in `Firmware/` as a safety net.
+4. Download `PolyendTracker_i2_<version>.ptf` from the [Releases page](https://github.com/i2interactive/tracker-i2-edition/releases). (Test builds of every change are on the [Actions tab](https://github.com/i2interactive/tracker-i2-edition/actions/workflows/build.yml); you need to be signed in to GitHub for those.)
+5. Copy `PolyendTracker_i2_<version>.ptf` to `Firmware/` without renaming it.
+6. On the Tracker, run **Config > Firmware > Firmware update**. From v0.3 on, Config is locked, and from v0.4 the Config button in i2 DECK opens the SETUP deck. So: on the i2 DECK home screen, **unlock** (hold Shift + Rec for 2 seconds, see [the lock](#the-lock)), press **PATTERN** to get to the normal Tracker, **then Config**.
+7. The Tracker restarts into i2 DECK.
 
 ## Boot splash
 
@@ -236,6 +239,15 @@ p1=885 ... p8=1079   station presets
 ```
 
 ### Hardware test checklist
+
+v0.6 (built on CE 1.1.0; do [Part 2b](INSTALL.md#part-2b-add-the-system-folder-ce-11-i2-deck-v06-and-later) first):
+1. **Boot.** The splash, then the i2 DECK home, as before. No "SD /System/ content outdated" popup (if it shows, the `System` folder is missing or old). Bottom left of the splash reads V0.6 and CE 1.1.0.
+2. **USB keyboard.** CUT's Mark In types `i` in a text editor, on Mac and Windows. Windows may install the device again once (new USB layout).
+3. **USB audio and the keyboard together.** Config > USB > Audio on (unlock, PATTERN, Config): the Tracker shows up as an audio device on the computer, and the CUT pads still type. Then Audio off: pads still type.
+4. **USB Storage.** Config > USB > Storage: the card mounts on the computer. Eject, leave Storage: the pads type again, and MIXER links again.
+5. **Dot text.** Home screen and deck titles are in the dot font, not missing or garbled. Open a JPG in the file manager (unlocked), go back to i2 DECK: the dot text is still right.
+6. **Key names in Roboto Mono.** Every key name fits its pad (CUT both pages, GRADE both apps, SETUP). Then Config > General > Display font: New (Liberation Sans): names look as they did in v0.5.
+7. **Everything from v0.5 below** still works: MIXER (Mackie), HUB (MIDI), STATIC radio and GLITCH, GRADE WHEELS, the lock (Shift + Rec), PATTERN to MUSIC and back.
 
 v0.5 (full key names):
 1. **Names.** Open each deck and page. Every key shows its full name, nothing runs off a pad or overlaps the next one, and the names sit in the middle of their pads. Short names (Undo, Stop) are big and bold; longer ones are smaller.
