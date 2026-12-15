@@ -1,5 +1,6 @@
 #include "i2Deck.h"
 
+#include <new>
 #include <string.h>
 
 #include "Platform.h"
@@ -319,7 +320,10 @@ class TrackerIo final : public i2deck::DeckIo
 
 TrackerServices s_services;
 TrackerIo s_io;
-i2deck::DeckApp s_app;
+// Built at start-up into zeroed memory rather than kept as initialised data:
+// initialised data lives in the lower 64 KB of RAM, which CE 1.1 fills up.
+alignas(i2deck::DeckApp) uint8_t s_appStorage[sizeof(i2deck::DeckApp)];
+i2deck::DeckApp& s_app = *new (s_appStorage) i2deck::DeckApp();
 
 //==============================================================================================================
 // USB MIDI in, while i2 DECK is open. The Tracker reads USB MIDI from its
@@ -501,6 +505,9 @@ void cI2Deck::start(uint32_t options)
     pendingLeave = -1;
 
     songTimer.hide();
+    // CE 1.1's JPG previews and text viewer use the chip memory the dot fonts
+    // live in; put them back.
+    display.reloadI2DotFonts();
 
     for (uint8_t b : kModuleButtons)
     {

@@ -370,28 +370,30 @@ let me know?  http://forum.pjrc.com/forums/4-Suggestions-amp-Bug-Reports
 
 #define EP0_SIZE    			64
 
-// i2 edition: adds a standard USB keyboard (HID boot keyboard) so the
-// i2 Controller module can send app shortcuts (Premiere Pro etc.) with no
-// host driver. Build with -DI2_NO_USB_KEYBOARD to get Polyend's stock layout.
+// i2 edition: adds a standard USB keyboard (HID boot keyboard) so i2 DECK
+// can send app shortcuts (Premiere Pro, Resolve etc.) with no host driver.
+// Interfaces: CDC 0-1, MIDI 2, Keyboard 3, RawHID 4, Audio 5-7 (when on).
+// Build with -DI2_NO_USB_KEYBOARD to get Polyend's stock CE layout.
 #ifndef I2_NO_USB_KEYBOARD
-#define BCD_DEVICE            	0x0277  // bumped so Windows re-reads the new interface set
-#define NUM_ENDPOINTS         	8
-#define NUM_USB_BUFFERS 		30
-#define NUM_INTERFACE   		5
+#define NUM_ENDPOINTS         	11
+#define NUM_USB_BUFFERS 		32
+#define NUM_INTERFACE   		8
 
-#define KEYBOARD_INTERFACE    	3 // Keyboard (i2 Controller)
-#define KEYBOARD_ENDPOINT     	8
+#define KEYBOARD_INTERFACE    	3 // Keyboard (i2 DECK)
+#define KEYBOARD_ENDPOINT     	11
 #define KEYBOARD_SIZE         	8
 #define KEYBOARD_INTERVAL     	1
-#define ENDPOINT8_CONFIG  ENDPOINT_TRANSMIT_ONLY
+#define ENDPOINT11_CONFIG ENDPOINT_TRANSMIT_ONLY
 
 #define RAWHID_INTERFACE      	4 // RawHID
+#define AUDIO_INTERFACE         5 // Audio (uses up to 3 consecutive interfaces)
 #else
-#define NUM_ENDPOINTS         	7
-#define NUM_USB_BUFFERS 		30
-#define NUM_INTERFACE   		4
+#define NUM_ENDPOINTS         	10
+#define NUM_USB_BUFFERS 		32
+#define NUM_INTERFACE   		7
 
 #define RAWHID_INTERFACE      	3 // RawHID
+#define AUDIO_INTERFACE         4 // Audio (uses up to 3 consecutive interfaces)
 #endif
 #define RAWHID_TX_ENDPOINT    	1
 #define RAWHID_TX_SIZE        	64
@@ -420,6 +422,17 @@ let me know?  http://forum.pjrc.com/forums/4-Suggestions-amp-Bug-Reports
 #define MIDI_RX_ENDPOINT      	6
 #define MIDI_RX_SIZE          	64
 
+#define AUDIO_TX_ENDPOINT       8
+#define AUDIO_TX_SIZE           180
+#define AUDIO_RX_ENDPOINT       9
+#define AUDIO_RX_SIZE           180
+#define AUDIO_SYNC_ENDPOINT     10
+
+#define MSC_INTERFACE           0 // MSC (used in Storage mode, shares EP1/EP2 with RawHID)
+#define MSC_TX_ENDPOINT         1
+#define MSC_RX_ENDPOINT         2
+#define MSC_EP_SIZE             64
+
 #define ENDPOINT1_CONFIG  ENDPOINT_TRANSMIT_ONLY
 #define ENDPOINT2_CONFIG  ENDPOINT_RECEIVE_ONLY
 
@@ -430,6 +443,12 @@ let me know?  http://forum.pjrc.com/forums/4-Suggestions-amp-Bug-Reports
 #define ENDPOINT6_CONFIG  ENDPOINT_RECEIVE_ONLY
 
 #define ENDPOINT7_CONFIG  ENDPOINT_TRANSMIT_ONLY
+
+#define ENDPOINT8_CONFIG  ENDPOINT_TRANSMIT_ISOCHRONOUS
+#define ENDPOINT9_CONFIG  ENDPOINT_RECEIVE_ISOCHRONOUS
+#define ENDPOINT10_CONFIG ENDPOINT_TRANSMIT_ISOCHRONOUS
+
+#define USB_DYNAMIC_CONFIG 1
 
 
 #elif defined(USB_MIDI4)
@@ -947,5 +966,31 @@ typedef struct {
 extern const usb_descriptor_list_t usb_descriptor_list[];
 #endif // NUM_ENDPOINTS
 #endif // USB_DESC_LIST_DEFINE
+
+#ifdef USB_DYNAMIC_CONFIG
+#define USB_CFG_MIDI      (1U << 0)
+#define USB_CFG_SERIAL    (1U << 1)
+#define USB_CFG_RAWHID    (1U << 2)
+#define USB_CFG_AUDIO_OUT (1U << 3)
+#define USB_CFG_AUDIO_IN  (1U << 4)
+#define USB_CFG_MSC       (1U << 5)
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+void usb_desc_configure(uint8_t flags);
+uint8_t usb_desc_get_flags(void);
+extern const uint8_t *usb_active_endpoint_config_table;
+extern uint8_t usb_audio_ctrl_interface;
+extern uint8_t usb_audio_tx_interface;
+extern uint8_t usb_audio_rx_interface;
+extern uint8_t usb_msc_interface;
+#ifdef USB_DESC_LIST_DEFINE
+extern const usb_descriptor_list_t *usb_active_descriptor_list;
+#endif
+#ifdef __cplusplus
+}
+#endif
+#endif
 
 #endif
