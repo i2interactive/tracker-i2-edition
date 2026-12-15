@@ -59,6 +59,7 @@ void UsbMidiImpl::setReceiveActions(MidiReceiveActions* receiveActions)
     usbMIDI.setHandleNoteOff(receiveActions->noteOff);
     usbMIDI.setHandleSongPosition(receiveActions->songPosition);
     usbMIDI.setHandleControlChange(receiveActions->controlChange);
+    usbMIDI.setHandleProgramChange(receiveActions->programChange);
 }
 
 // i2 edition: pitch bend, channel pressure and sysex for i2 DECK's MIXER
