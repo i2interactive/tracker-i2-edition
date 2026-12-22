@@ -2,7 +2,7 @@
 
 Polyend's own changes stay in `CHANGELOG.md`; this file only lists the i2 edition.
 
-## 0.6.0 (not released yet): built on Tracker CE 1.1.0
+## 0.6.0 (released Dec 22, 2026): built on Tracker CE 1.1.0
 - i2 DECK now runs on Polyend's **Tracker CE 1.1.0** (Dec 15, 2026): faster screens and boot, stereo samples, USB storage and stereo USB audio on the original Tracker, the dual-pane file manager.
 - **The SD card needs CE 1.1's `/System` folder** (fonts, help texts, effects, themes). Without it the Tracker shows "SD /System/ content outdated". See INSTALL, Part 2b.
 - The i2 DECK keyboard sits beside CE 1.1's USB audio: one USB device with MIDI, serial, the keyboard, RawHID and (when turned on in Config > USB) stereo audio. While Config > USB > Storage has the Tracker mounted as a drive, the keyboard is off; pads come back when you leave Storage.

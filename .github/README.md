@@ -6,7 +6,7 @@ It adds **i2 DECK**: a new full-screen interface that turns the Tracker into a c
 
 ![i2 DECK home screen](img/01_home.png)
 
-> **Next: v0.6, built on Tracker CE 1.1.0** (Polyend's Dec 15, 2026 release: faster UI and boot, stereo samples, USB storage and stereo USB audio on the original Tracker). It needs CE 1.1's `/System` folder on the SD card: see [INSTALL, Part 2b](INSTALL.md#part-2b-add-the-system-folder-ce-11-i2-deck-v06-and-later).
+> **v0.6.0 released (Dec 22, 2026), built on Tracker CE 1.1.0** (Polyend's Dec 15, 2026 release: faster UI and boot, stereo samples, USB storage and stereo USB audio on the original Tracker). It needs CE 1.1's `/System` folder on the SD card: see [INSTALL, Part 2b](INSTALL.md#part-2b-add-the-system-folder-ce-11-i2-deck-v06-and-later).
 >
 > **Status: v0.4.1 released (Nov 18, 2026).** v0.4.1 adds **i2 GRADE WHEELS** (Lift / Gamma / Gain / Offset, Contrast and Sat in Resolve from the jog wheel, through a small helper app; see [GRADE](#grade-davinci-resolve-or-premiere-color-mode)) and fixes GRADE's printer lights on Windows. v0.4.0 runs on Ian's Tracker, and its USB keys reach Windows over a data-rated USB-C cable. v0.3 added the Premiere Color Mode side of GRADE, STATIC's glitch section and the lock. v0.4 adds three decks on the MASTER, FILE and CONFIG buttons: **MIXER** (a Mackie Control surface for the Premiere and Resolve mixers), **FILE** and **SETUP**. It builds for all three Trackers, and every screen below is rendered from the real firmware code on a PC. i2 DECK only appears on the original Tracker (2020). See the [test checklist](#hardware-test-checklist).
 >
