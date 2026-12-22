@@ -1,12 +1,13 @@
 #include "UsbKeyboardImpl.h"
 
+#include "usb_desc.h"
 #include "usb_dev.h"
 #include "usb_keyboard.h"
 
 bool UsbKeyboardImpl::isConnected()
 {
 #ifdef KEYBOARD_INTERFACE
-    return usb_configuration != 0;
+    return usb_configuration != 0 && !(usb_desc_get_flags() & USB_CFG_MSC);
 #else
     return false;
 #endif
@@ -73,7 +74,8 @@ void UsbKeyboardImpl::sendReport()
     }
     keyboard_modifier_keys = modifierBits;
 
-    if (usb_configuration)
+    // CE 1.1: no keyboard endpoint while the Tracker is a USB drive
+    if (usb_configuration && !(usb_desc_get_flags() & USB_CFG_MSC))
     {
         usb_keyboard_send();
     }

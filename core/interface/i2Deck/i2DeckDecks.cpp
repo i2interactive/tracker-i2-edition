@@ -801,7 +801,7 @@ const char kSetupRes[] = R"DECK(# i2 DECK - SETUP, Resolve side: DaVinci Resolve
 #         Playback > Use Proxy Media if Available; Use Optimized Media if
 #         Available).
 DECK SETUP
-REV 2
+REV 3
 APP DaVinci Resolve
 LINK KEYS
 COLOR F28FB8
@@ -809,7 +809,7 @@ COLOR F28FB8
 PAGE SETUP
 BLOCK 1 SETTINGS
 K PREF Preferences         | CMD+,
-K KEYS Keyboard Shortcuts  | CMD+OPT+K
+K KEYS Shortcuts           | CMD+OPT+K
 K PSET Project Settings    | SHIFT+9
 K PMGR Project Manager     | SHIFT+1
 K TLST Timeline Settings   | CTRL+OPT+SHIFT+T
@@ -822,7 +822,7 @@ K RCUS Render Cache User   | CTRL+OPT+SHIFT+U
 K RCCO Cache Clip Output   | CTRL+OPT+SHIFT+C
 K DRC  Delete Render Cache | CTRL+OPT+SHIFT+D
 K PRXY Use Proxy Media     | CTRL+OPT+SHIFT+P
-K OPTM Use Optimized Media | CTRL+OPT+SHIFT+Z
+K OPTM Optimized Media | CTRL+OPT+SHIFT+Z
 BLOCK 2 PAGES
 K MEDP Media Page     | SHIFT+2
 K CUTP Cut Page       | SHIFT+3
@@ -868,7 +868,7 @@ const char kSetupPr[] = R"DECK(# i2 DECK - SETUP, Premiere side: Premiere Pro's 
 #         Delete Render Files). On Windows these are under Edit >
 #         Preferences.
 DECK SETUP
-REV 2
+REV 3
 APP Premiere Pro
 LINK KEYS
 COLOR F28FB8
@@ -876,7 +876,7 @@ COLOR F28FB8
 PAGE SETUP
 BLOCK 1 SETTINGS
 K PREF General            | CTRL+OPT+SHIFT+G
-K KEYS Keyboard Shortcuts | CMD+OPT+K
+K KEYS Shortcuts          | CMD+OPT+K
 K AUD  Audio              | CTRL+OPT+SHIFT+U
 K AHW  Audio Hardware     | CTRL+OPT+SHIFT+H
 K MEDI Media              | CTRL+OPT+SHIFT+I

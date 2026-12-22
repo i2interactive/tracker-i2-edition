@@ -2,7 +2,15 @@
 
 Polyend's own changes stay in `CHANGELOG.md`; this file only lists the i2 edition.
 
-## 0.5.0 (not released yet)
+## 0.6.0 (not released yet): built on Tracker CE 1.1.0
+- i2 DECK now runs on Polyend's **Tracker CE 1.1.0** (Dec 15, 2026): faster screens and boot, stereo samples, USB storage and stereo USB audio on the original Tracker, the dual-pane file manager.
+- **The SD card needs CE 1.1's `/System` folder** (fonts, help texts, effects, themes). Without it the Tracker shows "SD /System/ content outdated". See INSTALL, Part 2b.
+- The i2 DECK keyboard sits beside CE 1.1's USB audio: one USB device with MIDI, serial, the keyboard, RawHID and (when turned on in Config > USB) stereo audio. While Config > USB > Storage has the Tracker mounted as a drive, the keyboard is off; pads come back when you leave Storage.
+- The Tracker's built-in font is Roboto Mono again ("Original"); Liberation Sans, which 0.5 was designed with, is "New" in Config > General > Display font. Key names fit in both: pads give names 57 px (was 55), SETUP's KEYS reads "Shortcuts" and OPTM "Optimized Media" (SETUP decks REV 3).
+- i2 DECK reloads its dot fonts each time it opens (CE 1.1's JPG previews use the same display memory).
+- Release builds attach the CE SD card content (`PolyendTracker_CE_SD_Card.zip`) next to the i2 `.ptf`.
+
+## 0.5.0 (released Nov 24, 2026)
 - Every key shows its full name on the screen (Ripple Delete, Match Frame, Previous Marker) instead of a 4-letter code. Short names are big and bold; longer ones wrap to two or three lines, and a word too long for the pad is split with a hyphen. Names in deck files can be up to 23 characters and keep their case.
 - The live band shows the pressed key's name and the shortcut it sent.
 - All built-in decks are REV +1 (CUT gets REV 1), so the card's files are replaced once and kept as `<name>-old.txt`. `grade-wheels/grade.txt` is REV 10 with the same names: copy it to the card by hand.

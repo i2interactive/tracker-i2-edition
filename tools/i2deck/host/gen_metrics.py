@@ -16,7 +16,7 @@ def firmware_widths(name):
     src = (FONT_DIR / (name + "_L4.cpp")).read_text()
     body = src[src.index("= {") + 3:]
     data = []
-    for v, c in re.findall(r"\{(\d+),\s*(\d+)\}", body):
+    for v, c in re.findall(r"\{\s*(\d+),\s*(\d+)\s*\}", body):
         data += [int(v)] * int(c)
         if len(data) >= 128:
             break

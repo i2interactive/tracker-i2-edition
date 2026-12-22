@@ -4,6 +4,8 @@ A start-to-finish guide: from a stock Tracker to i2 DECK. Plan on 20–30 minute
 
 > **Which Tracker?** This firmware is for the **original Polyend Tracker** (the 2020 desktop model). Builds for Tracker+ and Tracker Mini exist, but i2 DECK only appears on the original.
 
+> **From v0.6 i2 DECK is built on Tracker CE 1.1.0**, which needs a new **`/System` folder** on the SD card. Do Part 2b before you update, or the Tracker warns "SD /System/ content outdated" and some screens miss their fonts and help texts.
+
 > **v0.4.0 runs on a real Tracker** (released Nov 17, 2026); v0.4.1 (Nov 18) adds i2 GRADE WHEELS and the Windows printer-lights fix. It's still unofficial firmware: do Part 2 (backup) and Part 3a (official firmware on the card) before anything else.
 
 > **From v0.3 the Tracker's File and Config screens are locked, and from v0.4 the Config button in i2 DECK opens the SETUP deck.** Firmware updates live in Polyend's Config, so the way there is: **unlock** (hold Shift + Rec for 2 seconds in i2 DECK), press **PATTERN**, **then Config**. See [Unlocking](#unlocking-file-config-and-firmware-update).
@@ -44,6 +46,27 @@ Then download the **factory SD card content** from [polyend.com/downloads](https
 
 ---
 
+## Part 2b: Add the `/System` folder (CE 1.1, i2 DECK v0.6 and later)
+
+CE 1.1 keeps its fonts, help texts, effects, themes and synths on the card instead of in the firmware, in a folder called **`System`** at the top of the card.
+
+1. Get the SD card content, either one:
+   - **Polyend's:** the **SD Card Content File** linked from the [CE 1.1.0 release post](https://backstage.polyend.com/t/polyend-tracker-ce-firmware-update-v1-1-0/25400) (Polyend also has a video of this step there).
+   - **Ours:** `PolyendTracker_CE_SD_Card.zip` on the i2 DECK release, or for a test build the **polyend-tracker-ce-sd-card** artifact on the same Actions run as the firmware. It's built from the same CE 1.1.0 source.
+2. Unzip it. Inside is a folder called **`System`**.
+3. Copy `System` to the **top level** of the card, next to `Firmware` and your projects. If the card already has a `System` folder, replace it.
+4. Leave your `i2` folder (your decks and settings) where it is.
+
+The card should now look like this:
+```
+Firmware/
+System/        (Effects, Envelopes, Fonts, Snapshots, Synths, Text, Themes, version.txt)
+i2/            (your decks, if you had i2 DECK before)
+Projects/ ...
+```
+
+---
+
 ## Part 3: Download the files
 
 You need three firmware files, all ending in `.ptf`. Put all three in the card's `Firmware` folder.
@@ -52,7 +75,7 @@ You need three firmware files, all ending in `.ptf`. Put all three in the card's
 
 From [polyend.com/downloads](https://polyend.com/downloads/), Tracker section, download:
 - **Tracker 1.9.2**: the last official firmware, your way back to stock
-- **Tracker Community Edition 1.0** (CE): Polyend's open-source firmware that the i2 edition is built on
+- **Tracker Community Edition 1.1.0** (CE): Polyend's open-source firmware that the i2 edition is built on (from v0.6; earlier i2 builds were on CE 1.0). It's linked from the [release post](https://backstage.polyend.com/t/polyend-tracker-ce-firmware-update-v1-1-0/25400) too
 
 Unzip them if they're zipped, and copy the `.ptf` files to the card's `Firmware` folder.
 
@@ -69,7 +92,7 @@ Your `Firmware` folder should now hold three files:
 ```
 Firmware/
   PolyendTracker_1.9.2.ptf          (official, name may differ slightly)
-  PolyendTracker_CE_1.0.0.ptf       (official Community Edition)
+  PolyendTracker_CE_1.1.0.ptf       (official Community Edition)
   PolyendTracker_i2_xxxxxxx.ptf     (i2 edition)
 ```
 
@@ -81,7 +104,7 @@ This step confirms your Tracker takes Community Edition before any i2 code is in
 
 1. Put the card back in the Tracker and turn it on.
 2. Go to **Config > Firmware > Firmware update**.
-3. Select the **CE 1.0** file and confirm.
+3. Select the **CE 1.1.0** file and confirm. (Do Part 2b first.)
 4. Wait for it to finish and restart. **Don't turn the Tracker off during the update.**
 5. Check that it boots, a project loads, and it plays.
 
@@ -175,13 +198,13 @@ The Tracker shows only i2 DECK, its decks and MUSIC. Polyend's **File** and **Co
 - Its name must start with `PolyendTracker_`, end in `.ptf`, and be 31 characters or shorter. Don't rename it.
 
 **The Tracker freezes or won't start after an update (emergency recovery)**
-1. Put a known-good `.ptf` (official CE 1.0 or 1.9.2) in the card's `Firmware` folder. Ideally it's the only `.ptf` there.
+1. Put a known-good `.ptf` (official CE 1.1.0 or 1.9.2) in the card's `Firmware` folder. Ideally it's the only `.ptf` there.
 2. Put the card in the Tracker and turn it on.
 3. Press the **recessed pinhole button on the bottom of the Tracker** with a paperclip or SIM tool. The bootloader picks up the file and flashes it.
 
 **Going back to official firmware**
 1. Go to **Config > Firmware > Firmware update**.
-2. Pick the official **CE 1.0** or **1.9.2** file.
+2. Pick the official **CE 1.1.0** or **1.9.2** file.
 
 Projects saved under Community Edition may use a newer format that 1.9.2 can't open, so keep your Part 2 backup.
 
@@ -209,6 +232,12 @@ Projects saved under Community Edition may use a newer format that 1.9.2 can't o
 - The top-right chip says **MCU LINKED** once the app has sent anything back. **MCU OUT** means the Tracker is sending but has heard nothing yet; pads may still work one-way.
 - Premiere: the Audio Track Mixer is what it drives (not the Audio Clip Mixer). Resolve: the Fairlight mixer.
 
+**Pads stopped typing after I used USB Storage**
+- While **Config > USB > Storage** has the Tracker mounted as a drive on your computer, it's only a drive: no keyboard and no MIDI. Eject the drive and leave Storage; the Tracker comes back as a keyboard.
+
+**Key names look different after v0.6**
+- CE 1.1's built-in font is Roboto Mono (**Original**). For the font i2 DECK had before, pick **New** in **Config > General > Display font** (it comes from the card's `System/Fonts`, so Part 2b is needed).
+
 **The top-right corner says NO USB**
 - The computer hasn't picked up the Tracker as a keyboard. Most often it's a **charge-only USB-C cable**: it powers the Tracker but carries no data. Swap it for a data-rated cable (one that syncs a phone).
 - Then unplug and replug once.
@@ -217,7 +246,7 @@ Projects saved under Community Edition may use a newer format that 1.9.2 can't o
 
 ## Updating later
 
-1. Download the newest build (Part 3b).
+1. Download the newest build (Part 3b). Going to v0.6 or later for the first time: do Part 2b (the `/System` folder) first.
 2. Copy it to `Firmware`. You can delete the older `PolyendTracker_i2_` file.
 3. On the i2 DECK home screen, unlock: hold Shift + Rec together for 2 seconds.
 4. Press **PATTERN**, then run **Config > Firmware > Firmware update** (Part 5).
